@@ -1,0 +1,16 @@
+{
+	"name": "ADF-SCHEDULED-TRIGGER",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "98abb6fa-a7df-4c68-a8b3-d70578b0f8c6",
+		"tenantId": "b0545ff5-e0d6-4879-8240-fa9099c8e163"
+	}
+}
