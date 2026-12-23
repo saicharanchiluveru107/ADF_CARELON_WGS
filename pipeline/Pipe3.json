@@ -1,0 +1,27 @@
+{
+	"name": "Pipe3",
+	"properties": {
+		"activities": [
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "REGION",
+					"value": "WEST"
+				}
+			}
+		],
+		"variables": {
+			"REGION": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}
