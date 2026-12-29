@@ -1,0 +1,12 @@
+{
+	"name": "ls_Rest",
+	"properties": {
+		"annotations": [],
+		"type": "RestService",
+		"typeProperties": {
+			"url": "https://github.com/anshlambagit/Azure-Data-Factory/tree/main/Raw%20Data",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}
