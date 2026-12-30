@@ -22,6 +22,10 @@
 		"ls_gen2_tgt_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://saparam.dfs.core.windows.net/"
+		},
+		"event-based-trigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/d29d1fb5-579f-4f6f-bc5d-712be121d707/resourceGroups/rg_dev_CGS/providers/Microsoft.Storage/storageAccounts/saparam"
 		}
 	},
 	"variables": {
@@ -527,6 +531,36 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/event-based-trigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "EMPP",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/src/blobs/IP_EMP/",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('event-based-trigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/EMPP')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/dataflow128')]",
 			"type": "Microsoft.DataFactory/factories/dataflows",
 			"apiVersion": "2018-06-01",
@@ -611,36 +645,6 @@
 				"[concat(variables('factoryId'), '/datasets/ds_flow')]",
 				"[concat(variables('factoryId'), '/datasets/ds_high_Salary')]",
 				"[concat(variables('factoryId'), '/datasets/ds_less_salary')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/scheduled-09-14')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "EMPP",
-							"type": "PipelineReference"
-						},
-						"parameters": {}
-					}
-				],
-				"type": "ScheduleTrigger",
-				"typeProperties": {
-					"recurrence": {
-						"frequency": "Minute",
-						"interval": 15,
-						"startTime": "2026-12-29T09:14:00",
-						"timeZone": "India Standard Time"
-					}
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/EMPP')]"
 			]
 		}
 	]

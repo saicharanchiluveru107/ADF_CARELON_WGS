@@ -17,6 +17,9 @@
 		"ls_gen2_tgt_properties_typeProperties_url": {
 			"value": "https://saparam.dfs.core.windows.net/"
 		},
+		"event-based-trigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/d29d1fb5-579f-4f6f-bc5d-712be121d707/resourceGroups/rg_dev_CGS/providers/Microsoft.Storage/storageAccounts/saparam"
+		},
 		"containerUri": {
 			"value": ""
 		},
