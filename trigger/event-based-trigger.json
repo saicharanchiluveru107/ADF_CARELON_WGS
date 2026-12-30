@@ -1,0 +1,24 @@
+{
+	"name": "event-based-trigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "EMPP",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/src/blobs/IP_EMP/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/d29d1fb5-579f-4f6f-bc5d-712be121d707/resourceGroups/rg_dev_CGS/providers/Microsoft.Storage/storageAccounts/saparam",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}
