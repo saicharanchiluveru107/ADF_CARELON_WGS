@@ -5,11 +5,17 @@
 		"factoryName": {
 			"value": "ADF-SCHEDULED-TRIGGER"
 		},
-		"ls_blob_connectionString": {
+		"ls_gen2_src_accountKey": {
 			"value": ""
 		},
-		"ls_http_properties_typeProperties_url": {
-			"value": "https://raw.githubusercontent.com"
+		"ls_gen2_tgt_accountKey": {
+			"value": ""
+		},
+		"ls_gen2_src_properties_typeProperties_url": {
+			"value": "https://saparam.dfs.core.windows.net/"
+		},
+		"ls_gen2_tgt_properties_typeProperties_url": {
+			"value": "https://saparam.dfs.core.windows.net/"
 		}
 	}
 }
